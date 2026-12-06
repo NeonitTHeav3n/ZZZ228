@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081326">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<title>Вход — Цифровой диктант</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="nav"><div class="wrap navin">
+<a class="brand" href="index.html"><span class="brandmark">✦</span><span>ЦИФРОВОЙ<br>ДИКТАНТ</span></a>
+<button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button>
+<nav class="links" id="navLinks"><a href="index.html">Главная</a><a href="trainer.html">Тренажёр</a><a href="flags.html">🚩 Красные флаги</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a><a href="leaderboard.html">Рейтинг детей</a><a href="auth.html" id="authLink">Войти</a></nav></div></header>
+
+<main class="wrap"><section class="pagehead"><div class="eyebrow"><span class="dot"></span> вход в аккаунт</div>
+<h1>Кто ты: <span class="gradient">ребёнок или взрослый?</span></h1>
+<p class="lead">Ребёнку достаточно ника. Взрослому — email и пароль. Результаты с аккаунтом сохраняются в общий рейтинг и не пропадают при очистке браузера.</p></section>
+
+<section class="trainer">
+  <div class="card" id="authState" style="margin-bottom:18px">
+    <h3 style="margin-top:0">Текущий вход</h3>
+    <p class="muted" id="authStateText">Проверяем сессию…</p>
+    <div class="actions" id="authStateActions" style="margin-top:10px"></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="card">
+      <div class="eyebrow">для ребёнка</div>
+      <h2 style="margin-top:12px;font-size:26px">Вход по нику</h2>
+      <p class="muted">Придумай ник — он будет твоим именем в рейтинге. Пароль не нужен: введёшь тот же ник в следующий раз и попадёшь в свой аккаунт.</p>
+      <form id="kidForm">
+        <label class="field-label" for="kidNickname">Твой ник</label>
+        <input id="kidNickname" name="nickname" type="text" maxlength="24" autocomplete="off" placeholder="Например, shield_fox" required>
+        <label class="field-label">Выбери аватар</label>
+        <div class="avatar-picker" id="kidAvatarPicker">
+          <button type="button" class="avatar-opt selected" data-emoji="🛡️" aria-label="Щит">🛡️</button>
+          <button type="button" class="avatar-opt" data-emoji="🦊" aria-label="Лис">🦊</button>
+          <button type="button" class="avatar-opt" data-emoji="🐼" aria-label="Панда">🐼</button>
+          <button type="button" class="avatar-opt" data-emoji="🤖" aria-label="Робот">🤖</button>
+          <button type="button" class="avatar-opt" data-emoji="🦸" aria-label="Герой">🦸</button>
+          <button type="button" class="avatar-opt" data-emoji="🚀" aria-label="Ракета">🚀</button>
+        </div>
+        <button class="btn primary" type="submit" style="margin-top:14px">Войти / создать аккаунт →</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">для взрослого</div>
+      <h2 style="margin-top:12px;font-size:26px">Email + пароль</h2>
+      <p class="muted">Для родителей и педагогов. Переключайся между входом и регистрацией.</p>
+      <div class="actions" style="margin:14px 0">
+        <button class="btn secondary" id="adultModeLogin" type="button">Вход</button>
+        <button class="btn primary" id="adultModeRegister" type="button">Регистрация</button>
+      </div>
+      <form id="adultForm">
+        <label class="field-label" for="adultEmail">Email</label>
+        <input id="adultEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label class="field-label" for="adultPassword">Пароль</label>
+        <input id="adultPassword" name="password" type="password" autocomplete="current-password" placeholder="Минимум 8 символов" required>
+        <button class="btn primary" type="submit" id="adultSubmit" style="margin-top:14px">Зарегистрироваться →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="feedback hidden" id="authMsg" aria-live="polite" style="margin-top:18px"></div>
+  <p class="muted" style="margin-top:18px;font-size:13px">Демо-авторизация: ник ребёнка не защищён паролем — кто знает ник, тот может войти под ним. Не используй настоящие фамилии. Взрослые пароли хранятся только в виде PBKDF2-хеша.</p>
+</section></main>
+
+<footer class="footer"><div class="wrap footerin"><span>© 2026 · Проект «Цифровой диктант»</span><span>Не спеши. Подумай. Нажимай безопасно.</span></div></footer>
+<script src="assets/auth.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/auth-ui.js"></script>
+</body></html>

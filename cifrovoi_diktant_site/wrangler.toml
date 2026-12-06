@@ -1,0 +1,10 @@
+name = "cifrovoi-diktant"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+# После создания базы (wrangler d1 create cifrovoi-diktant) подставить реальный database_id.
+[[d1_databases]]
+binding = "DB"
+database_name = "cifrovoi-diktant"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

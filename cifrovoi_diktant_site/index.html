@@ -1,8 +1,12 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081326"><meta name="description" content="Интерактивный тренажёр цифровой безопасности для детей 8–12 лет."><title>Главная — Цифровой диктант</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081326">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<meta property="og:title" content="Цифровой диктант — тренажёр безопасного клика для детей 8–12 лет">
+<meta property="og:description" content="20 игровых ситуаций, пауза 3 секунды, баллы и достижения. Интернет — это круто. Думать — ещё круче.">
+<meta property="og:type" content="website"><meta name="description" content="Интерактивный тренажёр цифровой безопасности для детей 8–12 лет."><title>Главная — Цифровой диктант</title><link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="nav"><div class="wrap navin">
 <a class="brand" href="index.html"><span class="brandmark">✦</span><span>ЦИФРОВОЙ<br>ДИКТАНТ</span></a>
 <button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button>
-<nav class="links" id="navLinks"><a class="active" href="index.html">Главная</a><a href="trainer.html">Тренажёр</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a><a href="leaderboard.html">Рейтинг детей</a></nav></div></header>
+<nav class="links" id="navLinks"><a class="active" href="index.html">Главная</a><a href="trainer.html">Тренажёр</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a><a href="flags.html">🚩 Красные флаги</a><a href="leaderboard.html">Рейтинг детей</a><a href="auth.html" id="authLink">Войти</a></nav></div></header>
 
 <main><section class="wrap hero"><div><div class="eyebrow"><span class="dot"></span> цифровая безопасность · 8–12 лет</div>
 <h1>Интернет — это круто.<br><span class="gradient">Думать — ещё круче.</span></h1>
@@ -10,6 +14,19 @@
 <div class="actions"><a class="btn primary" href="trainer.html">Начать диктант <span>→</span></a><a class="btn secondary" href="about.html">Узнать о проекте</a></div>
 <p class="muted" style="font-size:13px;margin-top:22px">20 ситуаций · 3 секунды на паузу · баллы и достижения</p></div>
 <div class="heroart"><div class="orb"></div><div class="shield">🛡️</div><div class="floatcard one">СТОП · ПОДУМАЙ<span>Три секунды решают</span></div><div class="floatcard two">+10 баллов<span>За безопасное решение</span></div></div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><div class="sectionhead"><div class="eyebrow">попробуй прямо сейчас</div><h2>Один клик — и ты уже <span class="gradient">в игре</span></h2><p class="muted">Мини-ситуация с главной страницы: без регистрации, имени и лишних шагов. Понравится — дальше все 20.</p></div>
+<div class="card mini-card" id="miniDemo">
+<div class="game-meta"><span class="pill">мини-демо</span><span class="pill">пауза 3 секунды</span></div>
+<div class="mini-chat" id="miniStory">Загружаем ситуацию…</div>
+<div class="question" id="miniQuestion"></div>
+<div class="pausebox" id="miniPause"><span class="countdown">3</span><span>Пауза перед ответом — подумай!</span></div>
+<div class="answers hidden" id="miniAnswers"></div>
+<div class="feedback hidden" id="miniFeedback" aria-live="polite"></div>
+<div class="game-actions"><span class="muted" style="font-size:13px">Это одна из 20 ситуаций тренажёра</span><button class="btn secondary hidden" id="miniNext" type="button">Ещё ситуацию ↻</button></div>
+<div class="actions" style="margin-top:18px"><a class="btn primary" href="trainer.html">Хочу все 20 →</a></div>
+</div></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="banner"><div><div class="eyebrow">новая мини-игра</div><h2 style="margin:10px 0 0">🚩 Найди красные флаги</h2><p>Фейковые сообщения как настоящие интерфейсы: тыкай по подозрительным местам и собирай все флаги.</p></div><a class="btn primary" href="flags.html">Играть →</a></div></div></section>
 <section class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">что будем тренировать</div><h2>Прокачай свой <span class="gradient">цифровой иммунитет</span></h2><p class="muted">Не зубрим правила — учимся принимать решения в ситуациях, которые могут встретиться в сети каждый день.</p></div>
 <div class="grid">
 <article class="card"><div class="ico">🎣</div><h3>Фишинг и обман</h3><p>Подозрительные ссылки, фальшивые призы, сообщения от «администраторов» и опасные вложения.</p></article>
@@ -24,5 +41,6 @@
 <section class="section"><div class="wrap"><div class="banner"><div><div class="eyebrow">готов проверить себя?</div><h2 style="margin:10px 0 0">Твой безопасный клик начинается здесь</h2><p>20 игровых ситуаций. За каждый правильный ответ — баллы.</p></div><a class="btn primary" href="trainer.html">Играть сейчас →</a></div></div></section></main>
 
 <footer class="footer"><div class="wrap footerin"><span>© 2026 · Проект «Цифровой диктант»</span><span>Не спеши. Подумай. Нажимай безопасно.</span></div></footer>
-<script src="assets/app.js"></script>
+<script src="assets/scenarios.js"></script><script src="assets/mini-demo.js"></script><script src="assets/app.js"></script>
+<script src="assets/auth-ui.js"></script>
 </body></html>

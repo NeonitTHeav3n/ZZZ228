@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081326">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<meta property="og:title" content="Цифровой диктант — найди красные флаги">
+<meta property="og:description" content="Интерактивная игра: нажимай на подозрительные места в фейковых сообщениях и учись видеть ловушки.">
+<meta property="og:type" content="website">
+<title>Найди красные флаги — Цифровой диктант</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="nav"><div class="wrap navin">
+<a class="brand" href="index.html"><span class="brandmark">✦</span><span>ЦИФРОВОЙ<br>ДИКТАНТ</span></a>
+<button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button>
+<nav class="links" id="navLinks"><a href="index.html">Главная</a><a href="trainer.html">Тренажёр</a><a class="active" href="flags.html">🚩 Красные флаги</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a><a href="leaderboard.html">Рейтинг детей</a><a href="auth.html" id="authLink">Войти</a></nav></div></header>
+
+<main class="wrap"><section class="pagehead"><div class="eyebrow"><span class="dot"></span> новая мини-игра</div>
+<h1>Найди <span class="gradient">красные флаги</span> 🚩</h1>
+<p class="lead">Это поддельные сообщения, сайты и переписки. Нажимай на места, которые кажутся подозрительными. Найдёшь все флаги — получишь очки и объяснение каждого.</p></section>
+
+<section class="trainer" id="flagsApp">
+  <div class="game-top">
+    <div class="stat">СИТУАЦИЯ <b id="flagsNum">1 / 6</b></div>
+    <div class="stat">НАЙДЕНО ФЛАГОВ <b id="flagsFound">0</b> 🚩</div>
+    <div class="stat">ВСЕГО <b id="flagsScore">0 / 18</b> ✦</div>
+  </div>
+  <div class="progress"><div class="progressbar" id="flagsProgress"></div></div>
+
+  <div class="card" id="flagsCard">
+    <div class="game-meta"><span class="pill" id="flagsTag">Сообщение</span><span class="pill" id="flagsGoal">Флагов: 3</span></div>
+    <div class="scenario-title" id="flagsTitle"></div>
+    <p class="muted" style="margin-top:0">👆 Нажимай на подозрительные места прямо в сообщении. Обычные места можно нажимать для проверки — расскажем, почему они безопасны.</p>
+    <div id="flagsStage"></div>
+    <div class="feedback hidden" id="flagsFeedback" aria-live="polite"></div>
+    <div id="flagsWhy"></div>
+    <div class="game-actions">
+      <span class="muted" id="flagsHint" style="font-size:13px">Ищи: странные ссылки, срочность, просьбы пароля или секрета…</span>
+      <button class="btn primary hidden" id="flagsNext" type="button">Следующая ситуация →</button>
+    </div>
+  </div>
+
+  <div class="result hidden" id="flagsResult">
+    <div class="eyebrow">миссия выполнена</div>
+    <h2 id="flagsResultTitle">Отличная работа!</h2>
+    <div class="score-ring" id="flagsRing" style="--score:0%"><div><span id="flagsFinal">0</span><small>ИЗ 18 ФЛАГОВ</small></div></div>
+    <p class="lead" id="flagsResultText" style="margin:0 auto"></p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn primary" id="flagsRestart" type="button">Пройти ещё раз ↻</button>
+      <a class="btn secondary" href="trainer.html">К тренажёру на 20 ситуаций →</a>
+    </div>
+  </div>
+</section></main>
+
+<footer class="footer"><div class="wrap footerin"><span>© 2026 · Проект «Цифровой диктант»</span><span>Не спеши. Подумай. Нажимай безопасно.</span></div></footer>
+<script src="assets/flags.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/auth-ui.js"></script>
+</body></html>

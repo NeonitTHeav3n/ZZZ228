@@ -1,8 +1,9 @@
 
 (()=> {
  const KEY='cifrovoi_diktant_attempts_v1';
+let serverCache=null;
  const $=id=>document.getElementById(id);
- const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+ const get=()=>{if(serverCache)return serverCache;try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
  const tier=s=>s>=180?['S','tier-s']:s>=150?['A','tier-a']:s>=100?['B','tier-b']:['C','tier-c'];
  let rows=[];
  function dateLabel(iso){const d=new Date(iso);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}
@@ -18,7 +19,7 @@
    const tbody=$('leaderRows');tbody.replaceChildren();
    filtered.forEach((r)=>{
      const rank=all.indexOf(r)+1, tr=document.createElement('tr');
-     const vals=[String(rank),r.surname+' '+r.name];
+     const vals=[String(rank),((r.avatar?r.avatar+' ':'')+(r.surname?r.surname+' ':'')+r.name).trim()];
      vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===0)td.className='rank-cell';if(i===1)td.className='name-cell';tr.appendChild(td);});
      const [t,cls]=tier(Number(r.score)||0);const tierTd=document.createElement('td');const span=document.createElement('span');span.className='tier '+cls;span.textContent=t;tierTd.appendChild(span);tr.appendChild(tierTd);
      [String(r.score)+' / '+String(r.maxScore||200),String(r.correct)+' / '+String(r.total||20),String(r.accuracy)+'%',String(r.bestStreak),dateLabel(r.date)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
@@ -44,8 +45,9 @@
  $('clearBtn').addEventListener('click',()=>{
    if(!get().length){alert('Список уже пуст.');return;}
    if(confirm('Удалить все сохранённые результаты с этого устройства? Это действие нельзя отменить.')){
-     localStorage.removeItem(KEY);render();
+     localStorage.removeItem(KEY);serverCache=null;render();
    }
  });
- render();
+ fetch('/api/leaderboard').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rows&&j.rows.length)serverCache=j.rows.map(r=>({surname:'',name:r.name,avatar:r.avatar||'',score:r.score,maxScore:r.maxScore,correct:r.correct,total:r.total,accuracy:r.accuracy,bestStreak:r.bestStreak,date:r.date}));}).catch(()=>{}).finally(()=>render());
+
 })();

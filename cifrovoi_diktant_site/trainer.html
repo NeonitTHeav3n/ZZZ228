@@ -1,8 +1,12 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081326"><meta name="description" content="Интерактивный тренажёр цифровой безопасности для детей 8–12 лет."><title>Тренажёр — Цифровой диктант</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081326">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<meta property="og:title" content="Цифровой диктант — тренажёр безопасного клика для детей 8–12 лет">
+<meta property="og:description" content="20 игровых ситуаций, пауза 3 секунды, баллы и достижения. Интернет — это круто. Думать — ещё круче.">
+<meta property="og:type" content="website"><meta name="description" content="Интерактивный тренажёр цифровой безопасности для детей 8–12 лет."><title>Тренажёр — Цифровой диктант</title><link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="nav"><div class="wrap navin">
 <a class="brand" href="index.html"><span class="brandmark">✦</span><span>ЦИФРОВОЙ<br>ДИКТАНТ</span></a>
 <button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button>
-<nav class="links" id="navLinks"><a href="index.html">Главная</a><a class="active" href="trainer.html">Тренажёр</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a><a href="leaderboard.html">Рейтинг детей</a></nav></div></header>
+<nav class="links" id="navLinks"><a href="index.html">Главная</a><a class="active" href="trainer.html">Тренажёр</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a><a href="flags.html">🚩 Красные флаги</a><a href="leaderboard.html">Рейтинг детей</a><a href="auth.html" id="authLink">Войти</a></nav></div></header>
 
 <main class="wrap"><section class="pagehead"><div class="eyebrow"><span class="dot"></span> интерактивная практика</div><h1>Тренажёр <span class="gradient">безопасного клика</span></h1><p class="lead">Пройди 20 ситуаций. Не торопись: сначала пауза, потом решение. За правильные ответы начисляются баллы.</p></section>
 <section class="trainer" id="trainerApp">
@@ -10,19 +14,36 @@
   <div class="eyebrow">перед началом</div>
   <h2 style="margin-top:12px">Кто проходит <span class="gradient">диктант?</span></h2>
   <p class="muted">Укажи фамилию и имя ребёнка. После завершения попытка автоматически появится в общем рейтинге на этом устройстве.</p>
+  <div id="loggedBlock" class="hidden" style="margin-bottom:16px">
+    <p class="muted" id="loggedText" style="margin-top:0"></p>
+    <button class="btn primary" id="loggedStartBtn" type="button">Начать диктант →</button>
+  </div>
   <form id="childForm" class="name-form">
     <label class="field-label" for="childSurname">Фамилия ребёнка</label>
     <input id="childSurname" name="surname" type="text" maxlength="50" autocomplete="off" placeholder="Например, Иванов" required>
     <label class="field-label" for="childName">Имя ребёнка</label>
     <input id="childName" name="name" type="text" maxlength="40" autocomplete="off" placeholder="Например, Артём" required>
     <label class="privacy-check"><input id="adultConfirm" type="checkbox" required><span>Я родитель, педагог или сопровождающий взрослый и разрешаю сохранить указанные имя и фамилию вместе с результатом на этом устройстве.</span></label>
+    <label class="field-label">Выбери своего стража 🛡️</label>
+    <div class="avatar-picker" id="avatarPicker">
+      <button type="button" class="avatar-opt selected" data-emoji="🛡️" aria-label="Щит">🛡️</button>
+      <button type="button" class="avatar-opt" data-emoji="🦊" aria-label="Лис">🦊</button>
+      <button type="button" class="avatar-opt" data-emoji="🐼" aria-label="Панда">🐼</button>
+      <button type="button" class="avatar-opt" data-emoji="🤖" aria-label="Робот">🤖</button>
+      <button type="button" class="avatar-opt" data-emoji="🦸" aria-label="Герой">🦸</button>
+      <button type="button" class="avatar-opt" data-emoji="🚀" aria-label="Ракета">🚀</button>
+    </div>
     <button class="btn primary" type="submit">Начать диктант →</button>
+    <div class="guest-row"><button class="guest-btn" id="guestBtn" type="button">Или играть сразу, без имени →</button><div class="muted" style="font-size:12px;margin-top:4px">Гостевой результат не попадёт в рейтинг</div></div>
+    <div class="actions" style="justify-content:center;margin-top:16px"><a class="btn secondary" href="flags.html">🚩 Тренировка: найди красные флаги</a></div>
   </form>
   <div class="notice" style="margin-top:20px"><b>Важно о данных:</b> результаты и имя хранятся только в памяти браузера на этом устройстве. Они не отправляются на сервер и не синхронизируются с другими компьютерами. Не вводите лишние персональные сведения.</div>
+  <div class="xp-box" id="xpBox">⭐ Загрузка уровня…</div>
 </div>
 <div id="activeGame" class="hidden">
-<div class="game-top"><div class="stat">СИТУАЦИЯ <b id="currentNum">1 / 20</b></div><div class="stat">ТВОИ БАЛЛЫ <b id="score">0</b> ✦</div><div class="stat">СЕРИЯ <b id="streak">0</b> 🔥</div></div>
+<div class="game-top"><div class="stat">СИТУАЦИЯ <b id="currentNum">1 / 20</b></div><div class="stat" id="scoreStat">ТВОИ БАЛЛЫ <b id="score">0</b> ✦</div><button class="sound-btn" id="soundToggle" type="button" aria-pressed="true">🔊 Звук вкл</button><div class="stat">СЕРИЯ <b id="streak">0</b> 🔥</div></div>
 <div class="progress"><div class="progressbar" id="progressBar"></div></div>
+<div class="mascot" aria-live="polite"><div class="mascot-avatar" id="mascotAvatar">🛡️</div><div class="mascot-emoji" id="mascotEmoji">🛡️</div><div><div class="mascot-text" id="mascotText">Привет! Я твой цифровой щит.</div><div class="shield-row"><span>⚡ Энергия щита</span><div class="shield-track"><div id="shieldBar"></div></div></div></div></div>
 <div class="game-card" id="gameCard">
 <div class="game-meta"><span class="pill" id="category">Фишинг</span><span class="pill" id="tag">Ситуация</span></div>
 <div class="scenario-title" id="scenarioTitle"></div><div class="story" id="story"></div>
@@ -30,18 +51,24 @@
 <div class="pausebox" id="pauseBox"><span class="countdown" id="countdown">3</span><span id="pauseText">Пауза перед ответом — внимательно прочитай ситуацию</span></div>
 <div class="answers hidden" id="answers"></div>
 <div class="feedback hidden" id="feedback" aria-live="polite"></div>
-<div class="game-actions"><span class="muted" id="hintText" style="font-size:13px">Выбери самый безопасный вариант.</span><button class="btn primary hidden" id="nextBtn">Следующая ситуация →</button></div>
+<div class="game-actions"><button class="speak-btn" id="speakBtn" type="button">🔊 Слушать ситуацию</button><span class="muted" id="hintText" style="font-size:13px">Выбери самый безопасный вариант.</span><button class="btn primary hidden" id="nextBtn">Следующая ситуация →</button></div>
 </div>
 <div class="result hidden" id="result">
 <div class="eyebrow">миссия выполнена</div><h2 id="resultTitle">Отличная работа!</h2><div class="score-ring" id="scoreRing"><div><span id="finalScore">0</span><small>ИЗ 200 БАЛЛОВ</small></div></div>
 <p class="lead" id="resultText" style="margin:0 auto"></p>
 <div class="result-grid"><div class="result-stat"><b id="correctCount">0</b><span>правильных ответов</span></div><div class="result-stat"><b id="accuracy">0%</b><span>точность</span></div><div class="result-stat"><b id="bestStreak">0</b><span>лучшая серия</span></div></div>
-<div id="achievement"></div><div class="actions" style="justify-content:center"><button class="btn primary" id="restartBtn">Пройти ещё раз ↻</button><a class="btn secondary" href="index.html">На главную</a></div>
+<h3>📊 По темам: где ты силён?</h3><div id="catBreakdown"></div>
+<div id="mistakeList"></div>
+<div class="certificate" id="certificate"><div class="eyebrow">диплом участника</div><div class="cert-title">Цифровой диктант</div><p>награждается</p><div class="cert-name" id="certName">—</div><div class="cert-score" id="certScore">0 / 200</div><p id="certTier">Уровень —</p><p id="certDate">—</p><p>Не спеши. Подумай. Нажимай безопасно. 🛡️</p></div>
+<div class="actions" style="justify-content:center;margin-top:16px"><button class="btn secondary" id="printCertBtn" type="button">🖨️ Распечатать диплом</button></div>
+<div id="achievement"></div><div class="actions" style="justify-content:center"><button class="btn secondary hidden" id="retryBtn" type="button">🔁 Повторить только ошибки</button><button class="btn primary" id="restartBtn">Пройти ещё раз ↻</button><a class="btn secondary" href="index.html">На главную</a></div>
 </div>
 </div>
 </section></main>
+<div id="streakToast" role="status"></div>
 <script src="assets/scenarios.js"></script><script src="assets/trainer.js"></script>
 
 <footer class="footer"><div class="wrap footerin"><span>© 2026 · Проект «Цифровой диктант»</span><span>Не спеши. Подумай. Нажимай безопасно.</span></div></footer>
 <script src="assets/app.js"></script>
+<script src="assets/auth-ui.js"></script>
 </body></html>
