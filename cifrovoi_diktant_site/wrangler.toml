@@ -6,5 +6,5 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "cifrovoi-diktant"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1823900a-b29a-4f9d-9394-5aebb49272d4"
 migrations_dir = "migrations"
