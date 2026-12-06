@@ -2,12 +2,25 @@
 <header class="nav"><div class="wrap navin">
 <a class="brand" href="index.html"><span class="brandmark">✦</span><span>ЦИФРОВОЙ<br>ДИКТАНТ</span></a>
 <button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button>
-<nav class="links" id="navLinks">
-<a href="index.html">Главная</a><a class="active" href="trainer.html">Тренажёр</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a>
-</nav></div></header>
+<nav class="links" id="navLinks"><a href="index.html">Главная</a><a class="active" href="trainer.html">Тренажёр</a><a href="about.html">О проекте</a><a href="parents.html">Родителям</a><a href="results.html">Результаты</a><a href="leaderboard.html">Рейтинг детей</a></nav></div></header>
 
 <main class="wrap"><section class="pagehead"><div class="eyebrow"><span class="dot"></span> интерактивная практика</div><h1>Тренажёр <span class="gradient">безопасного клика</span></h1><p class="lead">Пройди 20 ситуаций. Не торопись: сначала пауза, потом решение. За правильные ответы начисляются баллы.</p></section>
 <section class="trainer" id="trainerApp">
+<div class="card start-card" id="startScreen">
+  <div class="eyebrow">перед началом</div>
+  <h2 style="margin-top:12px">Кто проходит <span class="gradient">диктант?</span></h2>
+  <p class="muted">Укажи фамилию и имя ребёнка. После завершения попытка автоматически появится в общем рейтинге на этом устройстве.</p>
+  <form id="childForm" class="name-form">
+    <label class="field-label" for="childSurname">Фамилия ребёнка</label>
+    <input id="childSurname" name="surname" type="text" maxlength="50" autocomplete="off" placeholder="Например, Иванов" required>
+    <label class="field-label" for="childName">Имя ребёнка</label>
+    <input id="childName" name="name" type="text" maxlength="40" autocomplete="off" placeholder="Например, Артём" required>
+    <label class="privacy-check"><input id="adultConfirm" type="checkbox" required><span>Я родитель, педагог или сопровождающий взрослый и разрешаю сохранить указанные имя и фамилию вместе с результатом на этом устройстве.</span></label>
+    <button class="btn primary" type="submit">Начать диктант →</button>
+  </form>
+  <div class="notice" style="margin-top:20px"><b>Важно о данных:</b> результаты и имя хранятся только в памяти браузера на этом устройстве. Они не отправляются на сервер и не синхронизируются с другими компьютерами. Не вводите лишние персональные сведения.</div>
+</div>
+<div id="activeGame" class="hidden">
 <div class="game-top"><div class="stat">СИТУАЦИЯ <b id="currentNum">1 / 20</b></div><div class="stat">ТВОИ БАЛЛЫ <b id="score">0</b> ✦</div><div class="stat">СЕРИЯ <b id="streak">0</b> 🔥</div></div>
 <div class="progress"><div class="progressbar" id="progressBar"></div></div>
 <div class="game-card" id="gameCard">
@@ -24,6 +37,7 @@
 <p class="lead" id="resultText" style="margin:0 auto"></p>
 <div class="result-grid"><div class="result-stat"><b id="correctCount">0</b><span>правильных ответов</span></div><div class="result-stat"><b id="accuracy">0%</b><span>точность</span></div><div class="result-stat"><b id="bestStreak">0</b><span>лучшая серия</span></div></div>
 <div id="achievement"></div><div class="actions" style="justify-content:center"><button class="btn primary" id="restartBtn">Пройти ещё раз ↻</button><a class="btn secondary" href="index.html">На главную</a></div>
+</div>
 </div>
 </section></main>
 <script src="assets/scenarios.js"></script><script src="assets/trainer.js"></script>
