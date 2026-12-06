@@ -1,8 +1,12 @@
-name = "cifrovoi-diktant"
-pages_build_output_dir = "."
-compatibility_date = "2025-01-01"
+name = "cifrovo9idiktant9site"
+main = "worker.js"
+compatibility_date = "2026-12-01"
 
-# После создания базы (wrangler d1 create cifrovoi-diktant) подставить реальный database_id.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api", "/api/*"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "cifrovoi-diktant"

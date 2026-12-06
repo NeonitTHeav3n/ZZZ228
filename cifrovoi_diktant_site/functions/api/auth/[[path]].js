@@ -63,7 +63,7 @@ export async function onRequest(context) {
         const hash = await sha256Hex(token);
         await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(hash).run();
       }
-      return json({ ok: true }, { 'Set-Cookie': 'session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0' });
+      return json({ ok: true }, 200, { 'Set-Cookie': 'session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0' });
     }
     if (request.method === 'POST' && action === 'kid') {
       const body = await request.json().catch(() => ({}));
